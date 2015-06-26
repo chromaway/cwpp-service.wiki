@@ -113,7 +113,7 @@ using the deterministic method described above and compare it to hash specified 
 
 ### process request (pay)
 
-`POST /cwpp/process/<request hash>'
+`POST /cwpp/process/<request hash>`
 
 A customer's client uses this call to pay off the payment request.
 
