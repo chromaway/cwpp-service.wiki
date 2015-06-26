@@ -1,6 +1,6 @@
 **DRAFT**
 
-# ChromaWay Payment Protocol Gateway
+# ChromaWay Payment Protocol
 
 
 ## Overview
