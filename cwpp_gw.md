@@ -14,6 +14,8 @@ We identify three typical ways of operation:
 3. Public gateway, proxy gateway: merchant runs proxy gateway along with client software, proxy gateway is 
 used to verify information provided by public gateway. Example: merchant which accepts online payments.
 
+A proxy gateway might also be used to simplify the API for trusting merchant clients.
+
 ## Gateway API call list
 
 ### config
