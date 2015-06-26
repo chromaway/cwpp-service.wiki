@@ -5,9 +5,16 @@
 
 ## Overview
 
-CWPP gateway facilitates communication between merchant clients and user clients, which interact with it using HTTP REST API.
+CWPP gateways facilitate communication between merchant clients and user clients, which interact with it using HTTP REST API.
 
-## API call list
+We identify three typical ways of operation:
+
+1. Public gateway, verifying merchant client: merchant client software includes a colored coin client and verifies payment proofs it receives from a gateway. Example: mobile Cuber client or a POS terminal based on a smartphone or tablet.
+2. Public gateway, trusting merchant client: merchant client trusts the information received from gateway (although it still can perform some basic checks if possible). Example: resource-constrained POS terminal.
+3. Public gateway, proxy gateway: merchant runs proxy gateway along with client software, proxy gateway is 
+used to verify information provided by public gateway. Example: merchant which accepts online payments.
+
+## Gateway API call list
 
 ### config
 
@@ -22,6 +29,7 @@ Response:
 | protocol         | highest protocol version supported by this gateway    |
 | supportedAssets | list of asset IDs supported by this gateway           |
 | fee              | (optional) fee required for each kind of asset        |
+| confidence       | (optional) if true, gateway is capable of reporting confidence for unconfirmed transactions |
 
 Notes:
 
@@ -170,4 +178,17 @@ Otherwise, response contains a JSON object which includes block header, transact
 
  * calculate SHA256 hashes according to Merkle tree algorithm to verify that transaction was included into a block
  * optionally, check that block header is a part of the main chain known to the client
- * check that transaction pays the specified amount
+ * check that transaction pays the specified amount (TODO)
+
+## Proxy gateway
+
+Proxy gateway acts as an intermediary between client software and a public CWPP gateway. It's role is following:
+
+1. offer simplified API for merchant software; reduces amount of code required to add support for colored coin payments
+2. verifies data retrieved from a public gateway; merchant software doesn't need to include any cryptographic code
+
+Proxy gateway API is implements same API as a normal gateway with following difference:
+
+1. PaymentRequest only needs to include `id` and `value` parameters. Other fields can be automatically filled according to the configuration.
+2. `id` can be used in place of `<request hash>`.
+3. request status request returns an additional field for `paid` requests: `"confirmed"` is true if payment received enough confirmations according to the configuration.
